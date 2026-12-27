@@ -1,0 +1,97 @@
+NOTICE
+
+Coupon Management Platform: archived team project of the course Large and
+Cloud-based Software Systems (LCSS), TH Köln (Technische Hochschule Köln),
+summer semester 2023.
+
+This file states the terms of each part of the repository, the code of third
+parties the sources rely on, and the edits made to the files taken over.
+
+
+1. Terms by path
+
+  src/                          No licence. Made by the student team of four
+  scripts/                      of the course in 2023, of whom Mert Torun was
+  tests/                        one.
+  assets/
+
+The copyright in all these files lies with those who wrote them. This repository
+gives no licence for them, so the SPDX License List has no identifier for them;
+what the law itself permits stays permitted.
+
+  README.md, SECURITY.md,       MIT License, LICENSES/MIT.txt. Written in 2026
+  CONTRIBUTING.md, NOTICE,      for this repository; not part of the project
+  CITATION.cff,                 of 2023. Copyright 2026 Mert Torun. The
+  docs/BENCHMARK.md,            licence covers these files.
+  requirements-mongodb.txt,
+  .editorconfig,
+  .gitattributes, .gitignore,
+  .gitleaks.toml,
+  .markdownlint.jsonc,
+  .github/, .githooks/,
+  docs/render.sh,
+  docs/social_*
+
+  requirements.txt              The line Django==4.2.1 is the team's, of 2023,
+                                and has no licence. The other lines were
+                                written in 2026 and are under the MIT License.
+
+  LICENSES/MIT.txt              The text of the MIT License, with the copyright
+                                line for the files of 2026.
+
+Earlier states. The first public states of this repository, from July 2026 on,
+and its release v1.0.0 carried a file LICENSE with the MIT License in the name
+of Mert Torun alone. It gave no right to the work of others, which only those
+who wrote it can license. It stays valid for what he wrote alone.
+
+Names. The other members of the team are not named in the present state of this
+repository, because that is for each of them to decide. A member who wants to
+be named, objects to the publication or wants a part removed can write to Mert
+Torun; https://mtorun0x7cd.com/contact says how.
+
+
+2. Code of third parties
+
+The templates under src/ load jQuery 2.1.3, Materialize 1.0.0 and the
+Material Icons font from public content delivery networks at run time. None
+of them is part of this repository, and each keeps its own licence. The
+Python packages named in requirements.txt and requirements-mongodb.txt are
+not part of this repository either.
+
+
+3. Edits to the files taken over
+
+The repository was set up in July 2026 from the files of 2023. The edits made
+before it was published were found on 23 December 2026 by comparing every file
+with the project's own copy. Apart from the edits listed here, every file
+under src/, scripts/, tests/ and assets/ is byte for byte that copy:
+
+  src/*/lcss/lcss/settings.py   The secret key is read from the environment
+                                variable DJANGO_SECRET_KEY, with the
+                                placeholder <your-secret-key> as its default.
+                                The database passwords, the address of the
+                                remote PostgreSQL host and the credentials
+                                and host of the MongoDB connection string are
+                                placeholders.
+  scripts/delete.py,            The credentials and the host of the MongoDB
+  scripts/mongo_*.py            connection string are placeholders.
+  src/postgresql/lcss/lcss/     The user name of the database connection was
+  settings.py,                  replaced by mtorun0x7cd, the account name of
+  scripts/postgres_*.py,        Mert Torun, and the password by a placeholder.
+  tests/locust_postgres_
+  performance.py
+  tests/locustfile.py           The CSRF token in the request is a
+                                placeholder.
+
+After it was published:
+
+  requirements.txt              The file of 2023 held the single line
+                                Django==4.2.1; the other pins and the comments
+                                were added, and requirements-mongodb.txt was
+                                written.
+
+  src/mongodb/lcss/manage.py    A comment naming Mert Torun, added before the
+                                publication, was removed again.
+
+No other file under src/, scripts/, tests/ and assets/ has changed since the
+publication.
