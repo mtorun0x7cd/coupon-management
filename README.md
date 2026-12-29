@@ -31,6 +31,7 @@ Each defect below was found by reading the sources as kept in this repository; t
 - **The password-change screen cannot work.** Both branches of `changepassword` build the form as `PasswordChangeForm(request.user.request.POST)`. Django's `User` model has no attribute `request` (checked against the sources of Django 4.2, the version of the PostgreSQL variant), so the view raises `AttributeError` before the form exists.
 - **A long search query breaks the search.** `search_coupons` binds `search_query` only when the search form is valid, and the form allows at most 100 characters. A longer query leaves the name unbound where the view builds its context, so the view raises `UnboundLocalError`; the search is open without a login.
 - **Every request for the home page writes the whole coupon table.** `home` counts the comments of each coupon and saves every coupon on each request, and it is open without a login.
+- **Two inputs of the coupon form end in an error page.** The code of a coupon is its name without spaces, followed by its discount as a whole number; PostgreSQL refuses a code of more than 32 characters. A tag with a slash fits no address of `coupon_by_hashtag`, so the page of that coupon cannot be shown.
 - **`logoutUser` is defined twice** in `views.py`; the second definition replaces the first.
 - **The PostgreSQL seed scripts report every failure as a connection error.** `scripts/postgres_create_users.py` and `scripts/postgres_create_coupons_for_users.py` open the connection and the cursor inside a `try` block whose `except (Exception, Error)` prints `Error while connecting to PostgreSQL` for any exception. When `psycopg2.connect` fails, the `finally` block then reads the unbound name `connection`, so the script ends with a `NameError` after the printed error; when a query fails, the script prints the same connection message, commits nothing and exits with status 0. The load test `tests/locust_postgres_performance.py` catches every exception of its query in the same way and only prints it.
 
@@ -198,19 +199,23 @@ coupon-management/
 ### Installation
 
 ```bash
-# Clone the repository
 git clone https://github.com/mtorun0x7cd/coupon-management.git
 cd coupon-management
+```
 
-# Create and activate a virtual environment on Python 3.10 or 3.11
-python3 -m venv venv
-source venv/bin/activate
+Each variant pins its own version of Django and needs a virtual environment of its own. For the PostgreSQL variant and Locust:
 
-# PostgreSQL backend (Django 4.2.1 + psycopg2 + Locust):
+```bash
+python3.11 -m venv venv/postgresql
+source venv/postgresql/bin/activate
 pip install -r requirements.txt
+```
 
-# MongoDB backend: Djongo pins an older Django/pymongo,
-# so install it in a separate virtual environment on Python 3.6 to 3.9:
+For the MongoDB variant:
+
+```bash
+python3.9 -m venv venv/mongodb
+source venv/mongodb/bin/activate
 pip install -r requirements-mongodb.txt
 ```
 
@@ -227,6 +232,15 @@ Provide a `DJANGO_SECRET_KEY` environment variable, or replace the placeholder i
 
 ### Run (PostgreSQL variant)
 
+The user and the database have to exist first, under the names that `settings.py` gives them; the first command asks for the password that goes into the same file:
+
+```bash
+sudo -u postgres createuser --pwprompt mtorun0x7cd
+sudo -u postgres createdb --owner=mtorun0x7cd coupon
+```
+
+Then, in the environment of this variant:
+
 ```bash
 cd src/postgresql/lcss
 python manage.py migrate
@@ -235,6 +249,8 @@ python manage.py runserver
 ```
 
 ### Run (MongoDB variant)
+
+The user in the address of the cluster has to exist first. Then, in the environment of this variant:
 
 ```bash
 cd src/mongodb/lcss
